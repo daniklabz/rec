@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEY-TASK — партнёрская программа по привлечению курьеров</title>
+<meta name="description" content="KEY-TASK: приводите курьеров в сервисы доставки и получайте до 60 000 ₽ за каждого. Удалённо, без вложений, бесплатное обучение.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#12131a;--dark2:#1a1c24;--line:#2a2d38;
+  --lime:#c8f04a;--lime-d:#8fb31c;
+  --light:#f5f3ef;--white:#fff;--text:#14151b;--muted:#6b6e78;
+  --tg:#229ed9;--max1:#3b5bfd;--max2:#9b3cf5;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;color:var(--text);background:var(--white);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.container{max-width:1000px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
+.label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime-d);font-weight:700;margin-bottom:12px;display:block}
+.dark .label{color:var(--lime)}
+.lead{color:var(--muted);max-width:560px;font-size:16px}
+.dark .lead{color:#a7aab4}
+section{padding:90px 0}
+.dark{background:var(--dark);color:#fff}
+.light{background:var(--light)}
+.accent{color:var(--lime)}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;transition:.2s}
+.btn-lime{background:var(--lime);color:#111}
+.btn-lime:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,240,74,.3)}
+.btn-outline{border-color:#3a3d48;color:#fff}
+.btn-outline:hover{border-color:var(--lime)}
+.btn-tg{background:var(--tg);color:#fff}
+.btn-max{background:linear-gradient(135deg,var(--max1),var(--max2));color:#fff}
+.btn-tg:hover,.btn-max:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* Шапка */
+header{position:sticky;top:0;z-index:50;background:rgba(18,19,26,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+.logo{display:flex;align-items:center;gap:8px;font-family:Unbounded;font-weight:800;color:#fff;font-size:15px}
+.logo i{width:24px;height:24px;border-radius:6px;background:var(--lime);color:#111;display:grid;place-items:center;font-style:normal;font-size:13px}
+.menu{display:flex;gap:22px}
+.menu a{color:#c3c5cc;font-size:13px;font-weight:500}
+.menu a:hover{color:var(--lime)}
+.nav-btns{display:flex;gap:8px}
+.nav-btns .btn{padding:10px 14px;font-size:13px}
+.burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+
+/* Первый экран */
+.hero{padding:70px 0 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-200px;top:0;width:500px;height:500px;background:radial-gradient(circle,rgba(200,240,74,.15),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:50px;align-items:end;position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:12px;font-weight:600;margin-bottom:24px}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.hero h1{font-size:clamp(34px,5.5vw,54px);margin-bottom:24px}
+.hero p{color:#b7bac3;max-width:480px;margin-bottom:30px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px}
+.stats{display:flex;gap:36px;flex-wrap:wrap}
+.stats b{font-family:Unbounded;font-size:22px;color:var(--lime);display:block}
+.stats span{font-size:12px;color:#8a8d97}
+.card-dark{background:var(--dark2);border:1px solid var(--line);border-radius:18px;padding:26px}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row b{font-family:'JetBrains Mono'}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--lime)}
+.total span{font-size:12px;color:#8a8d97}
+.total b{font-family:Unbounded;font-size:28px;color:var(--lime)}
+
+/* О компании */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.about-grid p{color:#45474f;margin-bottom:16px}
+.features{display:flex;flex-direction:column;gap:10px}
+.feature{background:var(--light);border:1px solid #e6e3dd;border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:center}
+.feature .ico{flex:0 0 32px;height:32px;border-radius:8px;background:#fff;border:1px solid #e3e1dc;display:grid;place-items:center;font-size:14px}
+.feature b{font-size:14px;display:block}
+.feature small{color:var(--muted);font-size:13px;line-height:1.5;display:block;margin-top:4px}
+
+/* Что за работа */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.card{background:var(--light);border:1px solid #e6e3dd;border-radius:var(--r);padding:24px;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.card .ico{width:36px;height:36px;border-radius:9px;background:var(--dark);color:var(--lime);display:grid;place-items:center;margin-bottom:18px}
+.card h3{font-size:15px;margin-bottom:8px}
+.card p{font-size:13px;color:var(--muted)}
+
+/* Шаги */
+.steps{margin-top:40px;border-top:1px solid #dedbd4}
+.step{display:grid;grid-template-columns:80px 1fr;padding:28px 0;border-bottom:1px solid #dedbd4}
+.step .num{font-family:'JetBrains Mono';font-size:20px;color:#cfccc4;font-weight:700}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--muted);max-width:540px}
+
+/* Обучение */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.tag{display:inline-block;background:var(--lime);color:#111;font-family:'JetBrains Mono';font-size:11px;font-weight:700;letter-spacing:.15em;padding:6px 12px;border-radius:6px;margin-bottom:18px}
+.checks{list-style:none;display:flex;flex-direction:column;gap:14px}
+.checks li{display:flex;gap:12px;font-size:14px;color:#d3d5db}
+.checks li::before{content:"✓";flex:0 0 22px;height:22px;border-radius:50%;background:#2a3215;color:var(--lime);display:grid;place-items:center;font-size:12px;font-weight:700}
+
+/* Калькулятор */
+.calc{display:grid;grid-template-columns:1.3fr 1fr;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.08);margin-top:40px}
+.calc-left{background:#fff;padding:30px}
+.calc-right{background:var(--dark);color:#fff;padding:30px}
+.field{margin-bottom:28px}
+.field-top{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:12px}
+.field-top b{font-size:18px}
+select{width:100%;padding:14px;border-radius:10px;border:1px solid #e3e1dc;background:var(--light);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:4px;background:#e3e1dc;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--lime-d);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--lime-d);cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:10px;color:#999;margin-top:8px}
+.result{font-family:Unbounded;font-size:clamp(30px,4vw,42px);color:var(--lime);margin:6px 0 4px}
+.calc-right small{color:#8a8d97;font-size:12px}
+.calc-right .rows{margin-top:20px;border-top:1px solid var(--line);padding-top:8px}
+.calc-right .row{border:0;padding:8px 0}
+.hint{margin-top:16px;background:var(--dark2);border-left:2px solid var(--lime);padding:14px;font-size:12px;color:#b7bac3;border-radius:6px}
+.note{font-size:12px;color:var(--muted);margin-top:16px;max-width:480px}
+
+/* Вопросы */
+.faq{margin-top:36px;display:flex;flex-direction:column;gap:10px}
+.faq-item{border:1px solid #e3e1dc;border-radius:12px;transition:.2s}
+.faq-item.open{border-color:#111}
+.faq-q{width:100%;background:none;border:0;text-align:left;padding:20px;font:inherit;font-weight:600;font-size:15px;display:flex;justify-content:space-between;cursor:pointer;color:var(--text)}
+.faq-q::after{content:"+";font-size:20px;line-height:1}
+.faq-item.open .faq-q::after{content:"–"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s}
+.faq-a p{padding:0 20px 20px;color:var(--muted);font-size:14px;max-width:620px}
+
+/* Каналы */
+.channels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.channel{background:#fff;border:1px solid #e6e3dd;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:.2s}
+.channel:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.channel-top{display:flex;align-items:center;gap:14px}
+.channel-ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:0 0 52px}
+.channel-ico svg{width:26px;height:26px;fill:#fff}
+.channel h3{font-size:17px}
+.channel small{color:var(--muted);font-size:12px}
+.channel p{color:var(--muted);font-size:14px}
+.channel .btn{justify-content:center;margin-top:auto}
+
+/* Контакты */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.contact-card{background:#fff;color:var(--text);border-radius:20px;padding:32px;text-align:center}
+.contact-card h3{font-size:20px;margin-bottom:8px}
+.contact-card p{font-size:13px;color:var(--muted);margin-bottom:22px}
+.contact-card .btn{width:100%;justify-content:center;padding:17px;margin-bottom:10px;font-size:15px}
+.icons{display:flex;justify-content:center;gap:12px;margin-bottom:18px}
+.icons span{width:56px;height:56px;border-radius:14px;display:grid;place-items:center}
+.icons svg{width:28px;height:28px;fill:#fff}
+.contact-card .hint2{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* Подвал */
+footer{background:#0e0f14;color:#8a8d97;padding:50px 0;font-size:13px}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-bottom:28px}
+footer .links{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+footer .links a{color:#c3c5cc}
+footer .links a:hover{color:var(--lime)}
+.footer-title{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:12px}
+.requisites{list-style:none;display:flex;flex-direction:column;gap:6px;color:#a7aab4}
+.requisites b{color:#fff;font-weight:600}
+.disclaimer{border-top:1px solid var(--line);padding-top:20px;font-size:12px;color:#5f626c}
+.copy{margin-top:16px;font-size:12px;color:#5f626c}
+
+/* Плавающие кнопки */
+.float{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:60}
+.float a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:.2s}
+.float a:hover{transform:scale(1.1)}
+.float svg{width:26px;height:26px;fill:#fff}
+
+/* Адаптивность */
+@media(max-width:900px){
+  .menu{display:none;position:absolute;top:66px;left:0;right:0;background:var(--dark);flex-direction:column;padding:20px;border-bottom:1px solid var(--line)}
+  .menu.show{display:flex}
+  .burger{display:block}
+  .nav-btns{display:none}
+  .hero-grid,.about-grid,.edu-grid,.calc,.contact-grid,.footer-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  section{padding:60px 0}
+  .cards,.channels{grid-template-columns:1fr}
+  .step{grid-template-columns:50px 1fr}
+  .hero-btns .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Иконки -->
+<svg style="display:none">
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.7 1.33 5.12 3.43 6.77L5 22l4.1-2.3c.93.2 1.9.3 2.9.3 5.52 0 10-4.03 10-9S17.52 2 12 2zm-4.3 12.2V8h1.6l2.7 3.6L14.7 8h1.6v6.2h-1.7v-3.5l-2.6 3.3-2.6-3.3v3.5H7.7z"/></symbol>
+</svg>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo"><i>K</i>KEY-TASK</a>
+    <nav class="menu" id="menu">
+      <a href="#about">О компании</a>
+      <a href="#work">Что это за работа</a>
+      <a href="#how">Как это работает</a>
+      <a href="#edu">Обучение</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#channels">Каналы</a>
+    </nav>
+    <div class="nav-btns">
+      <a class="btn btn-lime js-tg" target="_blank"><svg><use href="#i-tg"/></svg>Telegram</a>
+      <a class="btn btn-max js-max" target="_blank"><svg><use href="#i-max"/></svg>Max</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<!-- Первый экран -->
+<section class="dark hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="pill">Набор партнёров открыт в 20+ городах России</div>
+      <h1>Приводите курьеров в доставку и получайте до <span class="accent">60 000 ₽</span> с одного человека</h1>
+      <p>Вы находите людей, которые хотят работать курьером, и помогаете им зарегистрироваться. Дальше сервис платит вам за каждого, кто вышел на заказы. Опыт не нужен — обучение бесплатное.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-lime">Стать партнёром</a>
+        <a href="#calc" class="btn btn-outline">Посчитать доход</a>
+      </div>
+      <div class="stats">
+        <div><b>до 60 000 ₽</b><span>с одного курьера</span></div>
+        <div><b>20+</b><span>городов России</span></div>
+        <div><b>2 раза</b><span>выплаты в месяц</span></div>
+        <div><b>0 ₽</b><span>вложений на старте</span></div>
+      </div>
+    </div>
+    <div class="card-dark">
+      <span class="label" style="color:#8a8d97">Пример месяца партнёра</span>
+      <div class="row"><span>Привлечено курьеров</span><b>8</b></div>
+      <div class="row"><span>Вышли на заказы</span><b>6</b></div>
+      <div class="row"><span>Средняя выплата за курьера</span><b>28 500 ₽</b></div>
+      <div class="row"><span>Часов работы в неделю</span><b>~10</b></div>
+      <div class="total"><span>Доход за месяц</span><b>171 000 ₽</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- О компании -->
+<section id="about">
+  <div class="container about-grid">
+    <div>
+      <span class="label">Кто мы</span>
+      <h2>Мы рекрутинговая компания KEY-TASK</h2>
+      <p>Мы занимаемся подбором линейного персонала для сервисов доставки: находим людей, которые ищут работу курьером, и доводим их до первого рабочего дня. Это наша основная деятельность, а не разовая акция.</p>
+      <p>Спрос на курьеров стабильно превышает то, что мы закрываем своими силами. Поэтому мы открыли партнёрскую программу: вы приводите кандидатов, мы берём на себя оформление, документы и расчёты с сервисом, а вы получаете выплату за каждого, кто вышел на заказы.</p>
+      <p>Мы работаем официально как ИП, заключаем с партнёрами договор и не берём денег за вход, обучение или материалы. Наш доход — процент от сервиса, поэтому нам выгодно, чтобы вы зарабатывали как можно больше.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="ico">◈</div><div><b>Официальное трудоустройство</b></div></div>
+      <div class="feature"><div class="ico">₽</div><div><b>Мы не берём с вас денег</b><small>Ни за обучение, ни за доступ, ни за материалы. Если где-то просят предоплату за партнёрство — это не мы.</small></div></div>
+      <div class="feature"><div class="ico">▤</div><div><b>Прозрачные начисления</b><small>В кабинете видно каждого приведённого курьера и его заказы. Сумма считается по ставке города, а не «на усмотрение».</small></div></div>
+      <div class="feature"><div class="ico">◷</div><div><b>Официальные выплаты</b></div></div>
+      <div class="feature"><div class="ico">☎</div><div><b>Живая поддержка</b><small>У каждого нового партнёра есть куратор на первый месяц и общий чат, где отвечают люди, а не бот.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Что за работа -->
+<section id="work">
+  <div class="container">
+    <span class="label">Что это за работа</span>
+    <h2>Вы — тот, кто соединяет людей и работу</h2>
+    <p class="lead">Сервисам доставки постоянно нужны курьеры. Найти их самостоятельно сервис не успевает, поэтому платит партнёрам за каждого приведённого человека. Ваша задача — рассказать о вакансии и довести кандидата до первого заказа.</p>
+    <div class="cards">
+      <div class="card"><div class="ico">◎</div><h3>Это не курьерская работа</h3><p>Вам не нужно ничего развозить. Вы работаете с людьми: находите кандидатов, отвечаете на вопросы, помогаете с регистрацией.</p></div>
+      <div class="card"><div class="ico">▤</div><h3>Полностью удалённо</h3><p>Всё делается с телефона или компьютера. Объявления, переписка, отправка ссылки на регистрацию. Место жительства не имеет значения.</p></div>
+      <div class="card"><div class="ico">◷</div><h3>Свободный график</h3><p>Совмещается с основной работой или учёбой. Большинство партнёров тратят 1–2 часа в день на переписку с кандидатами.</p></div>
+      <div class="card"><div class="ico">₽</div><h3>Оплата за результат</h3><p>Деньги начисляются, когда курьер выполнил заказы. Чем больше он работает в первый месяц, тем выше ваша выплата — вплоть до 60 000 ₽.</p></div>
+      <div class="card"><div class="ico">△</div><h3>Без вложений</h3><p>Стартовать можно с бесплатных площадок объявлений и чатов. Мы даём готовые тексты, макеты и скрипты — платить за них не нужно.</p></div>
+      <div class="card"><div class="ico">◇</div><h3>Прозрачная статистика</h3><p>В личном кабинете видно каждого приведённого курьера: сколько заказов выполнил, сколько начислено и когда будет выплата.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Как это работает -->
+<section class="light" id="how">
+  <div class="container">
+    <span class="label">Как это работает</span>
+    <h2>Пять шагов от заявки до первой выплаты</h2>
+    <p class="lead">Схема одинаковая в любом городе. Первую выплату партнёры обычно получают на 3–4 неделе.</p>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><div><h3>Оставляете заявку и проходите обучение</h3><p>Мы связываемся с вами, открываем доступ в личный кабинет и в обучающий раздел. Обучение бесплатное и занимает пару вечеров.</p></div></div>
+      <div class="step"><div class="num">02</div><div><h3>Размещаете вакансию</h3><p>Берёте готовые тексты и картинки из базы материалов и публикуете их на площадках объявлений, в тематических чатах и соцсетях своего города.</p></div></div>
+      <div class="step"><div class="num">03</div><div><h3>Общаетесь с кандидатом</h3><p>Отвечаете на типовые вопросы: сколько платят, какой график, нужен ли транспорт. На частые возражения есть готовые ответы в обучении.</p></div></div>
+      <div class="step"><div class="num">04</div><div><h3>Помогаете зарегистрироваться</h3><p>Отправляете кандидату вашу персональную ссылку. Он загружает документы и проходит проверку. Курьер закрепляется за вами автоматически.</p></div></div>
+      <div class="step"><div class="num">05</div><div><h3>Получаете выплату</h3><p>Курьер выходит на заказы, вам начисляются деньги. Вывод на карту или счёт самозанятого — два раза в месяц по запросу из кабинета.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Обучение -->
+<section class="dark" id="edu">
+  <div class="container edu-grid">
+    <div>
+      <span class="tag">БЕСПЛАТНО · БЕЗ ПРЕДОПЛАТ</span>
+      <h2>Обучение, после которого понятно, что делать завтра утром</h2>
+      <p class="lead" style="margin-bottom:28px">Никакой теории про «мышление предпринимателя». Только практика: где искать людей, что им писать и как довести до регистрации. Доступ открывается сразу после заявки и остаётся навсегда.</p>
+      <a href="#contact" class="btn btn-lime">Получить доступ</a>
+    </div>
+    <ul class="checks">
+      <li>Где искать кандидатов: площадки объявлений, чаты, соцсети, офлайн-точки</li>
+      <li>Готовые тексты вакансий и макеты для объявлений — просто копируете</li>
+      <li>Как настроить объявление, чтобы его видели именно ваши кандидаты</li>
+      <li>Скрипты переписки: первое сообщение, ответы на вопросы, работа с отказами</li>
+      <li>Разбор документов и типичных ошибок при регистрации курьера</li>
+      <li>Как мотивировать курьера выйти на заказы — от этого зависит ваша выплата</li>
+      <li>Личный куратор и чат поддержки на первый месяц</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Калькулятор -->
+<section class="light" id="calc">
+  <div class="container">
+    <span class="label">Калькулятор</span>
+    <h2>Посчитайте, сколько вы будете получать</h2>
+    <p class="lead">Выберите город и подвиньте ползунки. Выплата зависит от ставки города и от того, сколько заказов курьер успеет выполнить в первые 20 дней.</p>
+    <div class="calc">
+      <div class="calc-left">
+        <div class="field">
+          <div class="field-top">Город</div>
+          <select id="city"></select>
+        </div>
+        <div class="field">
+          <div class="field-top">Курьеров в месяц <b id="cOut">6</b></div>
+          <input type="range" id="couriers" min="1" max="30" value="6">
+          <div class="scale"><span>1</span><span>15</span><span>30</span></div>
+        </div>
+        <div class="field">
+          <div class="field-top">Заказов на курьера за 20 дней <b id="oOut">60</b></div>
+          <input type="range" id="orders" min="5" max="100" value="60">
+          <div class="scale"><span>5</span><span>50</span><span>100</span></div>
+        </div>
+      </div>
+      <div class="calc-right">
+        <span class="label" style="color:#8a8d97">Ваш доход за месяц</span>
+        <div class="result" id="result">216 000 ₽</div>
+        <small id="summary"></small>
+        <div class="rows">
+          <div class="row"><span>Ставка за заказ</span><b id="rRate"></b></div>
+          <div class="row"><span>Выплата за одного курьера</span><b id="rOne"></b></div>
+          <div class="row"><span>Максимум за курьера в городе</span><b id="rMax"></b></div>
+          <div class="row"><span>Всего заказов</span><b id="rTotal"></b></div>
+        </div>
+        <div class="hint" id="hint"></div>
+      </div>
+    </div>
+    <p class="note">Расчёт ориентировочный. Ставки по городам периодически пересматриваются — актуальные значения партнёр видит в личном кабинете. Доход не гарантирован и зависит от того, сколько курьеров вы привлечёте и как активно они будут работать.</p>
+  </div>
+</section>
+
+<!-- Вопросы -->
+<section id="faq">
+  <div class="container">
+    <span class="label">Вопросы</span>
+    <h2>Что спрашивают чаще всего</h2>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q">Нужен ли опыт или образование?</button><div class="faq-a"><p>Нет. Требуется возраст от 18 лет, телефон с интернетом и готовность общаться с людьми в переписке. Всему остальному учим бесплатно.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Нужно ли вкладывать деньги на старте?</button><div class="faq-a"><p>Нет. Обучение, материалы и доступ в кабинет бесплатны. Начать можно с бесплатных площадок объявлений и чатов.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Когда придут первые деньги?</button><div class="faq-a"><p>Обычно на 3–4 неделе: после того как курьер зарегистрируется и начнёт выполнять заказы.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Откуда берутся 60 000 ₽ с курьера?</button><div class="faq-a"><p>Сервис доставки платит за каждый заказ, выполненный приведённым курьером в первые 20 дней. При 100 заказах выплата достигает максимума для города — до 60 000 ₽.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Как оформляются выплаты?</button><div class="faq-a"><p>Мы заключаем с вами договор. Выплаты — на карту или счёт самозанятого два раза в месяц по запросу из личного кабинета.</p></div></div>
+      <div class="faq-item"><button class="faq-q">А если курьер не выйдет на заказы?</button><div class="faq-a"><p>Выплата начисляется только за выполненные заказы. Поэтому в обучении есть блок о том, как поддерживать связь с курьером и мотивировать его в первые дни.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Можно ли работать не в своём городе?</button><div class="faq-a"><p>Да. Работа полностью удалённая — вы можете привлекать курьеров в любом из 20+ городов, где открыт набор.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Сколько времени это занимает?</button><div class="faq-a"><p>Большинство партнёров тратят 1–2 часа в день. Это легко совмещается с работой или учёбой.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Каналы -->
+<section class="light" id="channels">
+  <div class="container">
+    <span class="label">Наши каналы</span>
+    <h2>Подпишитесь на наши каналы</h2>
+    <p class="lead">Публикуем новости партнёрской программы, актуальные ставки по городам, полезные советы по привлечению курьеров и истории наших партнёров.</p>
+    <div class="channels">
+      <div class="channel">
+        <div class="channel-top">
+          <div class="channel-ico" style="background:var(--tg)"><svg><use href="#i-tg"/></svg></div>
+          <div><h3>Telegram-канал</h3><small>KEY-TASK в Telegram</small></div>
+        </div>
+        <p>Новости, вакансии и полезные материалы для партнёров — первыми в Telegram.</p>
+        <a class="btn btn-tg js-tg-channel" target="_blank"><svg><use href="#i-tg"/></svg>Подписаться в Telegram</a>
+      </div>
+      <div class="channel">
+        <div class="channel-top">
+          <div class="channel-ico" style="background:linear-gradient(135deg,var(--max1),var(--max2))"><svg><use href="#i-max"/></svg></div>
+          <div><h3>Канал в Max</h3><small>KEY-TASK в Max</small></div>
+        </div>
+        <p>Те же новости и материалы — для тех, кому удобнее мессенджер Max.</p>
+        <a class="btn btn-max js-max-channel" target="_blank"><svg><use href="#i-max"/></svg>Подписаться в Max</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Контакты -->
+<section class="dark" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <span class="label">Связаться</span>
+      <h2>Напишите нам в Telegram или Max — откроем доступ к обучению</h2>
+      <p class="lead" style="margin-bottom:24px">Ответим в течение рабочего дня, расскажем про условия и заведём личный кабинет. Обращение ни к чему не обязывает.</p>
+      <ul class="checks">
+        <li>Обучение и материалы — бесплатно, без предоплат</li>
+        <li>Общаемся в удобном вам мессенджере</li>
+        <li>Отвечает живой человек, а не бот</li>
+        <li>Никакого спама — пишем только по делу</li>
+      </ul>
+    </div>
+    <div class="contact-card">
+      <div class="icons">
+        <span style="background:var(--tg)"><svg><use href="#i-tg"/></svg></span>
+        <span style="background:linear-gradient(135deg,var(--max1),var(--max2))"><svg><use href="#i-max"/></svg></span>
+      </div>
+      <h3>Выберите мессенджер</h3>
+      <p>Нажмите кнопку — откроется чат. Напишите «Хочу стать партнёром», и мы ответим в течение рабочего дня.</p>
+      <a class="btn btn-tg js-tg" target="_blank"><svg><use href="#i-tg"/></svg>Написать в Telegram</a>
+      <a class="btn btn-max js-max" target="_blank"><svg><use href="#i-max"/></svg>Написать в Max</a>
+      <div class="hint2">Или найдите нас в поиске Telegram: <b class="js-tg-name"></b></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo"><i>K</i>KEY-TASK</a>
+        <p style="margin-top:14px">KEY-TASK — партнёрская программа по привлечению курьеров в сервисы доставки. Работает в 20+ городах России.</p>
+        <div class="links">
+          <a class="js-tg" target="_blank">Написать в Telegram</a>
+          <a class="js-max" target="_blank">Написать в Max</a>
+          <a class="js-tg-channel" target="_blank">Telegram-канал</a>
+          <a class="js-max-channel" target="_blank">Канал в Max</a>
+          <a href="#top">Наверх</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Реквизиты</div>
+        <ul class="requisites">
+          <li><b>ИП Кумаева Д.Д.</b></li>
+          <li>ИНН: 772282713727</li>
+          <li>ОГРНИП: 324774600652691</li>
+          <li>Адрес: 111250, г. Москва, ул. Красноказарменная, д. 3</li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">Указанные суммы — максимально возможные выплаты при условии выполнения курьером 100 заказов в первые 20 дней после регистрации. Фактический доход зависит от города, количества привлечённых курьеров и их активности и не является гарантированным. Ставки по городам могут изменяться; актуальные значения публикуются в личном кабинете партнёра.</p>
+    <p class="copy">© <span id="year"></span> KEY-TASK. Все права защищены.</p>
+  </div>
+</footer>
+
+<!-- Плавающие кнопки -->
+<div class="float">
+  <a class="js-max" target="_blank" title="Написать в Max" style="background:linear-gradient(135deg,var(--max1),var(--max2))"><svg><use href="#i-max"/></svg></a>
+  <a class="js-tg" target="_blank" title="Написать в Telegram" style="background:var(--tg)"><svg><use href="#i-tg"/></svg></a>
+</div>
+
+<script>
+/* ===== НАСТРОЙКИ: ЗАМЕНИТЕ НА СВОИ ===== */
+// Личные чаты (кнопки «Написать»)
+const TELEGRAM_USERNAME = "linkonhrr";            // без @
+const MAX_LINK = "https://max.ru/ВАШ_НИК";        // ссылка на ваш профиль в Max
+const MESSAGE = "Хочу стать партнёром KEY-TASK";
+
+// Каналы (кнопки «Подписаться»)
+const TG_CHANNEL = "https://t.me/+HlCow2bh8ZhjMDMy";
+const MAX_CHANNEL = "https://max.ru/channel_recruit";
+
+/* Города: ставка за заказ и максимум за курьера */
+const CITIES = [
+  {name:"Москва", rate:600, max:60000},
+  {name:"Санкт-Петербург", rate:550, max:55000},
+  {name:"Екатеринбург", rate:450, max:45000},
+  {name:"Новосибирск", rate:450, max:45000},
+  {name:"Казань", rate:400, max:40000},
+  {name:"Краснодар", rate:400, max:40000},
+  {name:"Другой город", rate:300, max:30000}
+];
+/* ======================================= */
+
+// Подстановка ссылок
+const setLinks = (sel, url) => document.querySelectorAll(sel).forEach(a => { a.href = url; a.rel = "noopener"; });
+setLinks(".js-tg", "https://t.me/" + TELEGRAM_USERNAME + "?text=" + encodeURIComponent(MESSAGE));
+setLinks(".js-max", MAX_LINK);
+setLinks(".js-tg-channel", TG_CHANNEL);
+setLinks(".js-max-channel", MAX_CHANNEL);
+document.querySelectorAll(".js-tg-name").forEach(el => el.textContent = "@" + TELEGRAM_USERNAME);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Мобильное меню
+const menu = document.getElementById("menu");
+document.getElementById("burger").onclick = () => menu.classList.toggle("show");
+menu.querySelectorAll("a").forEach(a => a.onclick = () => menu.classList.remove("show"));
+
+// Калькулятор
+const fmt = n => n.toLocaleString("ru-RU") + " ₽";
+const citySel = document.getElementById("city");
+CITIES.forEach((c, i) => citySel.add(new Option(`${c.name} — до ${fmt(c.max)} за курьера`, i)));
+const $ = id => document.getElementById(id);
+
+function calc(){
+  const c = CITIES[citySel.value];
+  const n = +$("couriers").value, o = +$("orders").value;
+  const one = Math.min(o * c.rate, c.max);
+  $("cOut").textContent = n;
+  $("oOut").textContent = o;
+  $("result").textContent = fmt(one * n);
+  $("summary").textContent = `${c.name} · ${n} курьеров по ${o} заказов`;
+  $("rRate").textContent = fmt(c.rate);
+  $("rOne").textContent = fmt(one);
+  $("rMax").textContent = fmt(c.max);
+  $("rTotal").textContent = (n * o).toLocaleString("ru-RU");
+  $("hint").textContent = one < c.max
+    ? `Если курьер доведёт число заказов до 100 за 20 дней, выплата за него вырастет до ${fmt(c.max)}. Поэтому важно поддерживать связь в первые дни.`
+    : `Отлично! Вы получаете максимальную выплату за каждого курьера в этом городе.`;
+}
+["city","couriers","orders"].forEach(id => $(id).addEventListener("input", calc));
+calc();
+
+// Вопросы-аккордеон
+document.querySelectorAll(".faq-item").forEach(item => {
+  item.querySelector(".faq-q").onclick = () => {
+    const open = item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach(i => {
+      i.classList.remove("open");
+      i.querySelector(".faq-a").style.maxHeight = null;
+    });
+    if (!open) {
+      item.classList.add("open");
+      const a = item.querySelector(".faq-a");
+      a.style.maxHeight = a.scrollHeight + "px";
+    }
+  };
+});
+document.querySelector(".faq-q").click(); // первый вопрос открыт
+</script>
+</body>
+</html>
